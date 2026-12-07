@@ -578,3 +578,8 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
 /* 页脚能力页链接 */
 .foot-cap{margin-top:8px;font-size:12.5px;line-height:1.9}
 .foot-cap a{display:inline-block;margin-right:12px}
+
+/* 页头 logo 图 */
+.wordmark{display:inline-flex;align-items:center;text-decoration:none}
+.wordmark-img{height:44px;width:auto;display:block}
+@media (max-width:720px){ .wordmark-img{height:36px} }
