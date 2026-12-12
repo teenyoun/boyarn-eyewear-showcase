@@ -583,3 +583,13 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
 .wordmark{display:inline-flex;align-items:center;text-decoration:none}
 .wordmark-img{height:44px;width:auto;display:block}
 @media (max-width:720px){ .wordmark-img{height:36px} }
+
+/* ---------- 聚合页：分类页顶部 chips + 商品页回链 ---------- */
+.hub-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 22px}
+.hub-chips>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.hub-chip{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;line-height:1.2;color:var(--ink);text-decoration:none;background:#fff}
+.hub-chip:hover{border-color:var(--ink)}
+.hub-link{margin:26px 0 0;font-size:13px;color:var(--muted)}
+.hub-link a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.hub-chips{gap:6px}.hub-chip{padding:6px 11px;font-size:12px}}
