@@ -51,13 +51,14 @@
       '<span class="card-ask">Request quote &rarr;</span></div></a>';
   }
 
-  function priceBucket(lo, hi) {
-    if (lo == null) return "";
+  /* 价格分档用分位数而非区间等分：太阳镜 75% 集中在 $1.8–2.7，
+     按 min–max 等分会得到「$0.19–27.50」这种没有意义的档。 */
+  function priceBucket(lo) {
+    if (lo == null || !buckets.length) return "";
     for (var i = 0; i < buckets.length; i++) {
-      var b = buckets[i];
-      if (lo >= b[0] && (hi == null ? lo : hi) <= b[1]) return b[2];
+      if (lo < buckets[i][1]) return buckets[i][2];
     }
-    return buckets.length ? buckets[buckets.length - 1][2] : "";
+    return buckets[buckets.length - 1][2];
   }
 
   function active() {
@@ -78,7 +79,7 @@
       if (s && it.s !== s) return false;
       if (m && it.m !== m) return false;
       if (t && it.f !== t) return false;
-      if (pb && priceBucket(it.lo, it.hi) !== pb) return false;
+      if (pb && priceBucket(it.lo) !== pb) return false;
       if (q) {
         var hay = (it.r + " " + it.t + " " + it.s + " " + it.m + " " +
                    (it.l || []).join(" ")).toLowerCase();
@@ -110,17 +111,32 @@
 
   function buildBuckets() {
     var ps = [];
-    mine.forEach(function (it) { if (it.lo != null) { ps.push(it.lo); if (it.hi != null) ps.push(it.hi); } });
-    if (!ps.length) return [];
+    mine.forEach(function (it) { if (it.lo != null) ps.push(it.lo); });
+    if (ps.length < 8) return [];
     ps.sort(function (a, b) { return a - b; });
-    var lo = ps[0], hi = ps[ps.length - 1];
-    if (hi - lo < 0.6) return [];
-    var step = (hi - lo) / 4, out = [];
-    var round = function (v) { return Math.round(v * 100) / 100; };
-    for (var i = 0; i < 4; i++) {
-      var a = i === 0 ? lo : round(lo + step * i);
-      var b = i === 3 ? hi : round(lo + step * (i + 1));
-      out.push([a, b, money(a) + " – " + money(b)]);
+    if (ps[ps.length - 1] - ps[0] < 0.6) return [];
+
+    var qt = function (p) {
+      var k = (ps.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, ps.length - 1);
+      return ps[f] + (ps[c] - ps[f]) * (k - f);
+    };
+    var iqr = qt(0.75) - qt(0.25);
+    var step = iqr > 5 ? 1 : (iqr > 2 ? 0.5 : 0.1);
+    var snap = function (v) { return Math.round(v / step) * step; };
+
+    var cuts = [];
+    [0.2, 0.4, 0.6, 0.8].forEach(function (p) {
+      var v = snap(qt(p));
+      if (!cuts.length || v > cuts[cuts.length - 1]) cuts.push(v);
+    });
+    if (!cuts.length) return [];
+
+    var out = [];
+    out.push([-1e9, cuts[0], "Under " + money(cuts[0])]);
+    for (var i = 0; i < cuts.length; i++) {
+      var hi = (i + 1 < cuts.length) ? cuts[i + 1] : 1e9;
+      out.push([cuts[i], hi, hi === 1e9 ? money(cuts[i]) + " and over"
+                                        : money(cuts[i]) + " – " + money(hi)]);
     }
     return out;
   }
