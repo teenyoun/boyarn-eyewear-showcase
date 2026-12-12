@@ -614,3 +614,18 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
   .sf-q{grid-column:1/-1}
   .sf-field input,.sf-field select{font-size:16px;padding:8px}
 }
+
+/* ---------- 工厂与工艺页 ---------- */
+.fx-figure{margin:0 0 34px}
+.fx-figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.fx-figure figcaption{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.fx-steps{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 30px}
+.fx-step{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.fx-n{display:block;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.fx-step h3{margin:6px 0 8px;font-size:19px;font-weight:500}
+.fx-step p{margin:0;font-size:14.5px;line-height:1.65;color:#4a443c}
+.fx-block,.fx-note{border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;background:#fff}
+.fx-block h2,.fx-note h2{margin:0 0 10px;font-size:20px;font-weight:500}
+.fx-block p,.fx-note p{margin:0 0 12px;font-size:14.5px;line-height:1.7;color:#4a443c}
+.fx-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:640px){.fx-steps{grid-template-columns:1fr}.fx-block,.fx-note{padding:18px}}
