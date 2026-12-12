@@ -593,3 +593,24 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
 .hub-link{margin:26px 0 0;font-size:13px;color:var(--muted)}
 .hub-link a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.hub-chips{gap:6px}.hub-chip{padding:6px 11px;font-size:12px}}
+
+/* ---------- 站内搜索 / 筛选 ---------- */
+.sf-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;align-items:end;
+  padding:16px 16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}
+.sf-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sf-field>span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sf-field input,.sf-field select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.sf-q{grid-column:span 2}
+.sf-reset{font:inherit;font-size:13px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);cursor:pointer;align-self:end}
+.sf-count{font-size:13px;color:var(--muted);margin:14px 0 18px}
+.sf-price{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.sf-moq{font-weight:400;color:var(--muted)}
+.sf-foot{text-align:center;margin:30px 0 10px}
+.sf-noscript{padding:16px;border:1px solid var(--line);border-radius:10px}
+@media (max-width:640px){
+  .sf-bar{grid-template-columns:1fr 1fr;padding:12px;gap:8px 10px}
+  .sf-q{grid-column:1/-1}
+  .sf-field input,.sf-field select{font-size:16px;padding:8px}
+}
