@@ -667,3 +667,49 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
   .nav-sub a{padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-soft)}
   .nav-caret{display:none}
 }
+
+/* ---------- 分类页筛选框 ---------- */
+.cf{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px 12px;margin:0 0 26px}
+.cf-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.1fr 1.1fr auto;gap:10px;align-items:end}
+.cf-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cf-field span{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.cf-field input,.cf-field select{width:100%;height:38px;padding:0 10px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;font-family:inherit;font-size:16px;color:var(--ink);
+  -webkit-appearance:none;appearance:none;min-width:0}
+.cf-field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
+  linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+.cf-reset{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.cf-reset:hover{border-color:var(--accent);color:var(--accent)}
+.cf-count{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.cf-more{display:block;margin:26px auto 0;padding:11px 26px;border:1px solid var(--line);
+  border-radius:999px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.cf-more:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:900px){.cf-row{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:760px){
+  .cf{padding:12px}
+  .cf-row{grid-template-columns:1fr 1fr;gap:9px}
+  .cf-q{grid-column:1/-1}
+  .cf-reset{grid-column:1/-1;width:100%}
+}
+
+/* ---------- 商品页：工厂与证书入口 ---------- */
+.pdp-docs{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:48px 0}
+.pdp-docs .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.pdp-docs h2{margin:6px 0 20px;font-size:26px;font-weight:500;letter-spacing:-.01em}
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.docs-card{display:flex;flex-direction:column;gap:8px;padding:22px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;
+  transition:border-color .18s,transform .18s,box-shadow .18s}
+.docs-card:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 18px 38px -28px rgba(0,0,0,.5)}
+.docs-card strong{font-size:16px;font-weight:600}
+.docs-card span{font-size:13.5px;line-height:1.62;color:#4a443c}
+.docs-card em{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);margin-top:auto;padding-top:6px}
+.docs-note{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+@media (max-width:760px){.pdp-docs{padding:34px 0}.docs-grid{grid-template-columns:1fr}
+  .pdp-docs h2{font-size:21px}}
