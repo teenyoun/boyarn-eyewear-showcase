@@ -97,8 +97,8 @@ select.sort{font:inherit;font-size:12.5px;padding:7px 10px;border:1px solid var(
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;}
 .card{position:relative;background:var(--card);border:1px solid var(--line-soft);transition:border-color .18s,transform .18s,box-shadow .18s;display:flex;flex-direction:column;}
 .card:hover{border-color:#CDBFA9;transform:translateY(-2px);box-shadow:0 10px 26px -18px rgba(26,23,20,.5);}
-.card-media{position:relative;aspect-ratio:4/3;background:#F1EDE4;overflow:hidden;}
-.card-media img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .4s ease;}
+.card-media{position:relative;aspect-ratio:1/1;background:#F1EDE4;overflow:hidden;}
+.card-media img{width:100%;height:100%;object-fit:cover;padding:0;display:block;transition:transform .4s ease;}
 .card:hover .card-media img{transform:scale(1.035);}
 .card-ref{position:absolute;top:9px;left:9px;background:rgba(26,23,20,.78);color:#F6F2EA;font-size:10px;letter-spacing:.11em;padding:4px 7px;font-weight:600;}
 .card-pics{position:absolute;bottom:9px;right:9px;background:rgba(255,255,255,.9);color:var(--ink-soft);font-size:10px;letter-spacing:.06em;padding:3px 7px;border:1px solid var(--line);}
@@ -713,3 +713,15 @@ a,button,summary,.thumb,.sku-row,.sku-gocart,.sku-add,.sku-buy{touch-action:mani
 .docs-note{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 @media (max-width:760px){.pdp-docs{padding:34px 0}.docs-grid{grid-template-columns:1fr}
   .pdp-docs h2{font-size:21px}}
+
+/* 卡片价格行 + 加购/询价入口（eng.js 注入按钮，静态输出只放价格） */
+.card-price{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.005em;}
+.card-price small{font-weight:500;font-size:11px;color:var(--ink-soft);letter-spacing:.02em;}
+.card-add,.card-quote{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;text-align:center;
+  cursor:pointer;border-radius:0;text-decoration:none;transition:background .15s,color .15s,border-color .15s;}
+.card-add{border:1px solid var(--ink);background:var(--ink);color:#F6F2EA;}
+.card-add:hover{background:#000;border-color:#000;}
+.card-add[disabled]{opacity:.65;cursor:default;}
+.card-quote{border:1px solid var(--line);background:transparent;color:var(--ink-soft);}
+.card-quote:hover{border-color:#CDBFA9;color:var(--ink);}

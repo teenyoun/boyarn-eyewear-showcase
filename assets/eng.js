@@ -516,3 +516,103 @@ function renderCart(root) {
 if (location.pathname.indexOf("thanks") > -1) {
   try { localStorage.removeItem("boyarn-cart"); } catch (e) {}
 }
+
+/* ---------------- 列表卡片：价格对应到「加购 / 询价」 ----------------
+   服务端结账表（worker/src/prices.js）尚未覆盖的款，只给询价入口，
+   避免点 Add sample 之后在 /api/cart-checkout 被 unknown style 拒掉。 */
+(function () {
+  var WA = "85295554693";
+  var items = null;
+  var ready = false;
+
+  function refOf(a) {
+    var r = a.getAttribute("data-ref");
+    if (r) return r;
+    var m = (a.getAttribute("href") || "").match(/product\/(BY-\d+)\.html/);
+    return m ? m[1] : "";
+  }
+
+  function render() {
+    if (!ready) return;
+    var cards = document.querySelectorAll('a.card[href*="product/"]');
+    for (var i = 0; i < cards.length; i++) {
+      var a = cards[i], ref = refOf(a);
+      if (!ref) continue;
+      var body = a.querySelector(".card-body");
+      if (!body || body.querySelector(".card-add,.card-quote")) continue;
+      var meta = items && items[ref];
+      var ask = body.querySelector(".card-ask");
+      if (ask) ask.parentNode.removeChild(ask);   /* 旧文本 CTA 由按钮替代 */
+      var node;
+      if (meta && meta.b) {
+        node = document.createElement("button");
+        node.type = "button";
+        node.className = "card-add";
+        node.setAttribute("data-add", ref);
+        node.textContent = "Add sample";
+        (function (btn, r) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            BoyarnCart.add({ ref: r, i: -1, qty: 1, c: "As shown" });
+            var t = btn.textContent;
+            btn.textContent = "Added \u2713";
+            btn.disabled = true;
+            setTimeout(function () { btn.textContent = t; btn.disabled = false; }, 1400);
+          });
+        })(node, ref);
+      } else {
+        node = document.createElement("a");
+        node.className = "card-quote";
+        node.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Style " + ref + " - please quote");
+        node.target = "_blank";
+        node.rel = "noopener";
+        node.textContent = "Request quote";
+        node.addEventListener("click", function (e) { e.stopPropagation(); });
+      }
+      body.appendChild(node);
+    }
+  }
+
+  function watch() {
+    render();
+    if (!window.MutationObserver) return;
+    var grids = document.querySelectorAll(".grid, #cf-grid, #sr-grid");
+    for (var i = 0; i < grids.length; i++) {
+      new MutationObserver(render).observe(grids[i], { childList: true, subtree: false });
+    }
+  }
+
+  function gatePdp() {
+    var sb = document.querySelector("[data-sample]");
+    if (!sb) return;
+    var ref = sb.getAttribute("data-sample");
+    var meta = items && items[ref];
+    if (meta && meta.b) return;
+    var tries = 0;
+    var t = setInterval(function () {
+      var bar = document.querySelector(".sku-bar");
+      if (!bar) {
+        if (++tries > 60) clearInterval(t);
+        return;
+      }
+      clearInterval(t);
+      var box = bar.querySelector(".sku-btns");
+      if (box) {
+        box.innerHTML = '<a class="sku-gocart" style="padding:0 14px;height:38px;line-height:38px" ' +
+          'href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Style " + ref + " - please quote") +
+          '" target="_blank" rel="noopener">Request quote</a>';
+      }
+      var tip = document.createElement("span");
+      tip.className = "sku-sub-wrap";
+      tip.innerHTML = "This style is quoted by message. Add to cart samples are available on styles " +
+        "marked Add sample in the catalogue.";
+      bar.insertBefore(tip, bar.firstChild);
+    }, 200);
+  }
+
+  fetch(BoyarnCart.base() + "assets/items.json")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { items = d; ready = true; watch(); gatePdp(); })
+    .catch(function () { items = {}; ready = true; watch(); gatePdp(); });
+})();
